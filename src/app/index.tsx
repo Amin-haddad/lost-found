@@ -74,10 +74,12 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#eef2ff',
   },
   count: {
-    color: '#6b7280',
+    color: '#3730a3',
+    fontSize: 15,
+    fontWeight: '600',
     marginBottom: 12,
   },
   form: {
@@ -87,14 +89,14 @@ const styles = StyleSheet.create({
   input: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#d1d5db',
-    borderRadius: 8,
+    borderColor: '#c7d2fe',
+    borderRadius: 12,
     padding: 12,
     fontSize: 16,
   },
   button: {
-    backgroundColor: '#2563eb',
-    borderRadius: 8,
+    backgroundColor: '#4f46e5',
+    borderRadius: 12,
     padding: 14,
     alignItems: 'center',
   },
@@ -103,7 +105,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#ffffff',
-    fontWeight: '600',
+    fontWeight: '700',
     fontSize: 16,
   },
   separator: {
