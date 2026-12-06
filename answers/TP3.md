@@ -19,3 +19,8 @@ If the gallery is closed without choosing a photo, `result.canceled` is **`true`
 Taking a photo gives the app direct access to the camera hardware: it could film the user or their surroundings, so Android/iOS treat it as a dangerous permission that the user must grant explicitly (`requestCameraPermissionsAsync()`).
 The gallery picker is different: on recent Android and iOS versions it opens the **system** photo picker, which runs outside our app. The user chooses one photo themselves and the app only receives that single file, never access to the whole library. Since the user is in control of what is shared, no permission is needed.
 
+## Question 5
+The button shows: **📍 37.42200, -122.08400** (the emulator's default position, in Mountain View, California).
+
+The **first** number is the **latitude** (37.42200: north–south position, between -90 and 90, positive = north of the equator) and the **second** is the **longitude** (-122.08400: east–west position, between -180 and 180, negative = west of Greenwich). The order comes from the code: `` `📍 ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}` ``.
+
