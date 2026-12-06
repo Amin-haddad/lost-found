@@ -25,3 +25,34 @@ On the card, the green **✓ Claimed** badge appears and the whole card becomes 
 For `/item/999`, the browser shows the item screen with the header **Item** and the text **"This item does not exist (anymore)."** with a **Back to the list** link. No item has the id `999`, so `items.find(...)` returns `undefined` and the `if (!item)` branch is shown instead of crashing.
 No, the confirmation dialog does **not** appear in the browser: pressing **Remove this item** does nothing. `Alert.alert` is a native dialog that only works on Android/iOS; on the web (react-native-web) it is not implemented, so the item is not removed there. On the emulator, the dialog appears and **Remove** deletes the item and goes back to the list.
 
+## Navigation map
+
+```
+                        ┌──────────────────────────────────┐
+                        │        ItemsProvider             │
+                        │  items, addItem, toggleClaimed,  │
+                        │  removeItem   (_layout.tsx)      │
+                        └──────────────────────────────────┘
+                                       │ useItems()
+         ┌─────────────────────────────┼─────────────────────────────┐
+         ▼                             ▼                             ▼
+┌──────────────────┐          ┌──────────────────┐          ┌──────────────────────┐
+│  /add            │          │  / (index)       │          │  /item/[id]          │
+│  "Report an item"│          │  "Lost & Found"  │          │  title = item.title  │
+│  (modal)         │          │                  │          │                      │
+│ uses: addItem    │          │ uses: items      │          │ uses: items,         │
+│                  │          │ (read only)      │          │ toggleClaimed,       │
+│                  │          │                  │          │ removeItem           │
+└──────────────────┘          └──────────────────┘          └──────────────────────┘
+
+   / ──── tap "+ Report an item" (Link href="/add") ─────────────▶ /add
+   /add ── tap "Save" → addItem() then router.back() ────────────▶ /
+   /add ── back / close the modal ───────────────────────────────▶ /
+
+   / ──── tap a card (Link to /item/[id] with params.id) ─────────▶ /item/[id]
+   /item/[id] ── Switch → toggleClaimed(id), stays on the screen
+   /item/[id] ── "Remove this item" → Alert → removeItem(id) + router.back() ──▶ /
+   /item/[id] ── back button ────────────────────────────────────▶ /
+   /item/999 (unknown id) ── "Back to the list" (Link href="/") ─▶ /
+```
+
