@@ -15,3 +15,7 @@ Result: after a reload, the saved items would be lost and the list would come ba
 ## Question 3
 If the gallery is closed without choosing a photo, `result.canceled` is **`true`** (and `result.assets` is `null`). That is why the code checks `if (!result.canceled)` before reading `result.assets[0].uri`: otherwise it would crash trying to read a photo that does not exist. When a photo is chosen, `canceled` is `false` and `assets` contains the chosen image.
 
+## Question 4
+Taking a photo gives the app direct access to the camera hardware: it could film the user or their surroundings, so Android/iOS treat it as a dangerous permission that the user must grant explicitly (`requestCameraPermissionsAsync()`).
+The gallery picker is different: on recent Android and iOS versions it opens the **system** photo picker, which runs outside our app. The user chooses one photo themselves and the app only receives that single file, never access to the whole library. Since the user is in control of what is shared, no permission is needed.
+
