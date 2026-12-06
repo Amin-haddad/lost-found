@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useItems } from '@/context/ItemsContext';
+import { keepPhoto } from '@/utils/photos';
 
 type Coords = { latitude: number; longitude: number };
 
@@ -51,7 +52,9 @@ export default function AddScreen() {
 
   function save() {
     if (!canSave) return;
-    addItem({ title: title.trim(), place: place.trim(), photoUri, ...coords });
+    // Bonus: save a lasting copy of the photo, not the temporary file
+    const savedPhotoUri = photoUri ? keepPhoto(photoUri) : undefined;
+    addItem({ title: title.trim(), place: place.trim(), photoUri: savedPhotoUri, ...coords });
     router.back();
   }
 

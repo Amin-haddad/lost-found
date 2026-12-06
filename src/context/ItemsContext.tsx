@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { Item } from '@/types';
+import { deletePhoto } from '@/utils/photos';
 
 const STORAGE_KEY = 'lost-found/items';
 
@@ -53,6 +54,7 @@ export function ItemsProvider({ children }: { children: ReactNode }) {
   }
 
   function removeItem(id: string) {
+    deletePhoto(items.find((item) => item.id === id)?.photoUri);
     setItems((current) => current.filter((item) => item.id !== id));
   }
 
