@@ -11,3 +11,6 @@ Message shown on `STARTER_ITEMS` in `index.tsx`:
 The counter line shows **3 items reported · 2 still waiting for their owner**: `items.length` counts all items of the context, and `waiting` counts the ones with `claimed: false` (the USB-C charger starts as claimed).
 The footer shows **Running on android** on the emulator (and **Running on web** in the browser). The word comes from `Platform.OS`, a constant from `react-native` that tells which platform the code is running on (`'android'`, `'ios'` or `'web'`).
 
+## Question 3
+The add screen calls `addItem()` from the context. `addItem` updates the `items` state that lives in `ItemsProvider`, above all the screens (in `_layout.tsx`). When that state changes, React re-renders every component that reads it with `useItems()`, including the home screen. So after `router.back()`, the home screen already shows the new item: both screens read and write the same shared state, nothing has to be passed between them.
+
