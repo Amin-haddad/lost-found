@@ -8,3 +8,7 @@
 
 (`node_modules` contains expo-image-picker 57.0.22, expo-location 57.0.24 and async-storage 2.2.0, as `~` allows the latest patch.) `npx expo install` chose these versions because they are the ones that match the project's Expo SDK 57: the `57.x` numbers of the Expo libraries follow the SDK, and async-storage is pinned to the exact version tested with this SDK.
 
+## Question 2
+On the first render, `items` is still the empty array `[]` and the list from the device has not been read yet (`AsyncStorage.getItem` is asynchronous). Without `if (loaded)`, the second `useEffect` would run immediately and call `AsyncStorage.setItem(STORAGE_KEY, '[]')`, overwriting the saved list with an empty one before (or while) it is being loaded.
+Result: after a reload, the saved items would be lost and the list would come back empty. And because `"[]"` is a non-empty string, `json ? JSON.parse(json) : STARTER_ITEMS` would load the empty array, so even the starter items would not come back. The `loaded` flag makes sure we only save once the real data has been loaded.
+
