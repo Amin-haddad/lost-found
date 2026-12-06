@@ -14,3 +14,6 @@ The footer shows **Running on android** on the emulator (and **Running on web** 
 ## Question 3
 The add screen calls `addItem()` from the context. `addItem` updates the `items` state that lives in `ItemsProvider`, above all the screens (in `_layout.tsx`). When that state changes, React re-renders every component that reads it with `useItems()`, including the home screen. So after `router.back()`, the home screen already shows the new item: both screens read and write the same shared state, nothing has to be passed between them.
 
+## Question 4
+The id is part of the address: the card links to `{ pathname: '/item/[id]', params: { id: item.id } }`, so tapping the second card opens `/item/2`. Because the file is named `[id].tsx`, Expo Router puts that part of the URL in a parameter called `id`. The screen reads it with the hook **`useLocalSearchParams`** (`const { id } = useLocalSearchParams<{ id: string }>()`), then finds the matching item in the context with `items.find((candidate) => candidate.id === id)`.
+
