@@ -36,3 +36,6 @@ With `useState<Item[]>([])`, the counter shows **0 items reported** and the list
 Showing something for an empty list tells the user that the app works and that there is simply no data yet. A blank area looks like a bug or a screen that is still loading, and an empty state can also explain what to do next (here, add an item with the form).
 `STARTER_ITEMS` was put back afterwards.
 
+## Question 8
+In the browser, the `TextInput` fields show a focus outline (blue/black border drawn by the browser) when you click in them, which does not appear on the Android emulator. The fonts are also different: the browser uses the system web font, while Android uses Roboto, so text width and line height are not exactly the same. The page also has no status bar and the content takes the full width of the browser window instead of a phone screen.
+
