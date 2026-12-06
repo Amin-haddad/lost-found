@@ -21,3 +21,7 @@ The id is part of the address: the card links to `{ pathname: '/item/[id]', para
 On the card, the green **✓ Claimed** badge appears and the whole card becomes faded (`opacity: 0.6`, style `cardClaimed`). In the counter line, the total stays the same but the "still waiting" number goes down by one (e.g. **4 items reported · 3 still waiting** becomes **4 items reported · 2 still waiting**). Both come from `toggleClaimed()` changing `claimed` in the context.
 `Switch` is a native component: React Native draws the platform's own control. On Android it is the Material switch (a small thumb on a track). A classmate with the same code on an iPhone would see the iOS switch: a larger rounded pill that turns green when on, with a round white thumb. No code change is needed.
 
+## Question 6
+For `/item/999`, the browser shows the item screen with the header **Item** and the text **"This item does not exist (anymore)."** with a **Back to the list** link. No item has the id `999`, so `items.find(...)` returns `undefined` and the `if (!item)` branch is shown instead of crashing.
+No, the confirmation dialog does **not** appear in the browser: pressing **Remove this item** does nothing. `Alert.alert` is a native dialog that only works on Android/iOS; on the web (react-native-web) it is not implemented, so the item is not removed there. On the emulator, the dialog appears and **Remove** deletes the item and goes back to the list.
+
