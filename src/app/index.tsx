@@ -29,9 +29,14 @@ export default function Index() {
     setPlace('');
   }
 
+  function removeItem(id: string) {
+    setItems(items.filter((item) => item.id !== id));
+  }
+
   return (
     <View style={styles.screen}>
       <Text style={styles.count}>{items.length} items reported</Text>
+      <Text style={styles.hint}>Long press a card to remove it.</Text>
 
       <View style={styles.form}>
         <TextInput
@@ -58,7 +63,14 @@ export default function Index() {
       <FlatList
         data={items}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <ItemCard title={item.title} place={item.place} />}
+        renderItem={({ item }) => (
+          <Pressable
+            onLongPress={() => removeItem(item.id)}
+            style={({ pressed }) => pressed && styles.cardPressed}
+          >
+            <ItemCard title={item.title} place={item.place} />
+          </Pressable>
+        )}
         ItemSeparatorComponent={Separator}
         ListEmptyComponent={<Text>Nothing reported yet.</Text>}
       />
@@ -81,6 +93,15 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     marginBottom: 12,
+  },
+  hint: {
+    color: '#6b7280',
+    fontSize: 12,
+    marginTop: -8,
+    marginBottom: 12,
+  },
+  cardPressed: {
+    opacity: 0.6,
   },
   form: {
     gap: 8,

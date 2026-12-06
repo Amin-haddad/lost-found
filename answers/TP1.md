@@ -39,3 +39,23 @@ Showing something for an empty list tells the user that the app works and that t
 ## Question 8
 In the browser, the `TextInput` fields show a focus outline (blue/black border drawn by the browser) when you click in them, which does not appear on the Android emulator. The fonts are also different: the browser uses the system web font, while Android uses Roboto, so text width and line height are not exactly the same. The page also has no status bar and the content takes the full width of the browser window instead of a phone screen.
 
+## Final questions
+
+### 1. What is the difference between a prop and state?
+A **prop** is a value passed to a component by its parent (like a function argument). The component reads it but must not change it, e.g. `title` and `place` in `ItemCard`.
+**State** is data owned by the component itself, created with `useState`, that can change over time with its setter (`setItems`, `setTitle`…). Changing state makes the component re-render. State of a parent is often passed down to children as props (e.g. `items` → `ItemCard`'s `title`/`place`).
+
+### 2. Why must every piece of text be inside `<Text>`?
+React Native does not render to HTML: each component maps to a native view (Android `TextView`, iOS `UILabel`…). Only `<Text>` maps to a native text element that can draw strings, with its own font, size and colour. A `<View>` maps to a plain container that has no way to show text, so React Native throws an error instead of guessing.
+
+### 3. What does FlatList do better than writing the cards one by one?
+- It builds the cards from an array, so the UI follows the data automatically (adding or removing an item in state updates the list) instead of hard-coding each card.
+- It is virtualized: it only renders the rows that are visible (plus a small buffer) and recycles them while scrolling, so long lists stay fast and use little memory.
+- It gives scrolling and helpers for free: `keyExtractor`, `ItemSeparatorComponent`, `ListEmptyComponent`, headers/footers, pull-to-refresh, etc.
+
+## Bonus
+A long press on a card removes the item. `ItemCard` is wrapped in a `Pressable` with `onLongPress`, which calls `removeItem(id)`:
+```ts
+setItems(items.filter((item) => item.id !== id));
+```
+`filter` returns a new array without that item, so the state is replaced and the list re-renders (same immutability rule as Question 6).
