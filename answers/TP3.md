@@ -12,3 +12,6 @@
 On the first render, `items` is still the empty array `[]` and the list from the device has not been read yet (`AsyncStorage.getItem` is asynchronous). Without `if (loaded)`, the second `useEffect` would run immediately and call `AsyncStorage.setItem(STORAGE_KEY, '[]')`, overwriting the saved list with an empty one before (or while) it is being loaded.
 Result: after a reload, the saved items would be lost and the list would come back empty. And because `"[]"` is a non-empty string, `json ? JSON.parse(json) : STARTER_ITEMS` would load the empty array, so even the starter items would not come back. The `loaded` flag makes sure we only save once the real data has been loaded.
 
+## Question 3
+If the gallery is closed without choosing a photo, `result.canceled` is **`true`** (and `result.assets` is `null`). That is why the code checks `if (!result.canceled)` before reading `result.assets[0].uri`: otherwise it would crash trying to read a photo that does not exist. When a photo is chosen, `canceled` is `false` and `assets` contains the chosen image.
+
