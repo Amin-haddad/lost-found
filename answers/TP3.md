@@ -24,3 +24,8 @@ The button shows: **📍 37.42200, -122.08400** (the emulator's default position
 
 The **first** number is the **latitude** (37.42200: north–south position, between -90 and 90, positive = north of the equator) and the **second** is the **longitude** (-122.08400: east–west position, between -180 and 180, negative = west of Greenwich). The order comes from the code: `` `📍 ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}` ``.
 
+## Question 6
+`Share.share()` opens Android's own share sheet, so the list depends on the apps installed on the device. On a fresh emulator it offers **Messages**, **Gmail**, **Drive** and **Copy** (and **Nearby Share / Quick Share**); on a real phone it would also show WhatsApp, Messenger, etc. The app does not choose them: it only gives the text, and the system lists every app that can receive text.
+
+An item saved without a location has no `latitude` / `longitude` (they are optional fields, `latitude?: number`). The link is wrapped in `{item.latitude !== undefined && (...)}`, so when `latitude` is `undefined` nothing is rendered. Showing the link anyway would open Maps with `query=undefined,undefined`, which makes no sense.
+
