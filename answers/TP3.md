@@ -29,3 +29,17 @@ The **first** number is the **latitude** (37.42200: north–south position, betw
 
 An item saved without a location has no `latitude` / `longitude` (they are optional fields, `latitude?: number`). The link is wrapped in `{item.latitude !== undefined && (...)}`, so when `latitude` is `undefined` nothing is rendered. Showing the link anyway would open Maps with `query=undefined,undefined`, which makes no sense.
 
+## Question 7
+With Location denied, pressing **Use my location** does not crash: the app shows an alert saying **"Location access was refused."** and the button keeps its text "📍 Use my location" (no coordinates are saved).
+
+These lines of `add.tsx` handle it, in `useMyLocation()`:
+```ts
+const { status } = await Location.requestForegroundPermissionsAsync();
+if (status !== 'granted') {
+  Alert.alert('Location access was refused.');
+  return;
+}
+```
+Because the permission was denied in Settings, Android does not show the permission dialog again and `status` comes back as `'denied'`. The `return` stops the function before `getCurrentPositionAsync()`, which would otherwise throw an error. The camera has the same protection with `if (!permission.granted)` in `takePhoto()`.
+The permission was restored afterwards in Settings → Apps → Expo Go → Permissions.
+
