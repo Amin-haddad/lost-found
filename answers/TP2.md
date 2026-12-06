@@ -56,3 +56,22 @@ No, the confirmation dialog does **not** appear in the browser: pressing **Remov
    /item/999 (unknown id) ── "Back to the list" (Link href="/") ─▶ /
 ```
 
+## Final questions
+
+### 1. Why did the list have to move from index.tsx into a context?
+State created with `useState` inside a screen belongs to that screen only: other screens cannot read or change it. With three screens (`/`, `/add`, `/item/[id]`) that all need the same list, the data must live above them. `ItemsProvider` wraps the whole `Stack` in `_layout.tsx`, so every screen can call `useItems()` to read `items` or call `addItem`, `toggleClaimed` and `removeItem`, and all of them re-render when the list changes. Without a context we would have to pass the list and its functions through route params, which only carry strings and would not stay in sync.
+
+### 2. What do the square brackets in item/[id].tsx mean?
+They make a **dynamic route**: `[id]` is a placeholder that matches any value in that part of the URL. `/item/1`, `/item/42` or `/item/999` all open the same screen `item/[id].tsx`, and the matching part of the URL is given to the screen as the parameter `id`, read with `useLocalSearchParams()`. One file therefore serves a page for every item.
+
+### 3. What does router.back() do to the stack?
+It removes (pops) the current screen from the top of the stack and goes back to the screen under it, like pressing the back button. After saving on `/add`, the modal is closed and the home screen is visible again. After removing an item, the detail screen is closed and we are back on the list. The screen under it is not recreated: it keeps its state, and it already shows the new data because it reads the context.
+
+## Bonus
+A `TextInput` above the list filters the items by title. The typed text is kept in `useState` (`search`), and the `FlatList` gets a filtered array instead of `items`:
+```ts
+const visibleItems = items.filter((item) =>
+  item.title.toLowerCase().includes(search.trim().toLowerCase()),
+);
+```
+Both sides are lowercased, so the search ignores upper/lower case ("CARD" finds "Student card"). The counter line still counts all items. When the search matches nothing, the list shows "No item matches your search." instead of "Nothing reported yet."
